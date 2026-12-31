@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #121417;
+  --bg-surface: #1e2229;
+  --bg-elevated: #252a34;
+  --accent-amber: #f59e0b;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --border-subtle: #2a2f3a;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #121417;
+  color: #f3f4f6;
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+/* Strict LTR isolation for URLs, domains, file names, and numeric speeds */
+.ltr-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Safe area padding helpers for mobile Android */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Strictly flat frosted glass wrapper around liquid-glass-react:
+   Strips any internal gradient borders or radial hover highlights while
+   retaining subtle backdrop frost on floating download pill & context menus. */
+.super-flat-glass,
+.super-flat-glass * {
+  background-image: none !important;
+}
+
+.super-flat-glass > div > span {
+  display: none !important;
+}
+
+.super-flat-glass .glass {
+  background-color: rgba(30, 34, 41, 0.9) !important;
+  border: 1px solid #2a2f3a !important;
+  box-shadow: none !important;
+}
+
+/* Slim flat scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121417;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2f3a;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
