@@ -75,7 +75,7 @@ export const Omnibox: React.FC<OmniboxProps> = ({
     if (!el || !onHeightChange) return;
     const report = () => {
       const rect = el.getBoundingClientRect();
-      onHeightChange(Math.round(rect.height));
+      onHeightChange(Math.round(rect.bottom));
     };
     report();
     const ro = new ResizeObserver(report);

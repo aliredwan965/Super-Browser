@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useBrowserStore } from '@/store/useBrowserStore';
 import { NativeBrowser } from '@/plugins/nativeBrowser';
@@ -19,8 +19,10 @@ import { MOTION_TRANSITIONS } from '@/lib/easing';
 
 export const App: React.FC = () => {
   const store = useBrowserStore();
+  const [headerHeight, setHeaderHeight] = useState<number>(58);
 
   const handleOmniboxHeightChange = useCallback((heightPx: number) => {
+    setHeaderHeight(heightPx);
     NativeBrowser.setViewportInsets({ topPx: heightPx, bottomPx: 0 }).catch(() => undefined);
   }, []);
 
@@ -122,6 +124,7 @@ export const App: React.FC = () => {
       {/* Chrome 3-Dot Overflow Menu (Frosted Glass) */}
       <ContextMenu
         open={store.activePanel === 'menu'}
+        headerHeight={headerHeight}
         onClose={() => store.setActivePanel('none')}
         canGoBack={!isNewTab}
         canGoForward={store.activeTab.canGoForward}

@@ -1,17 +1,17 @@
 import React from 'react';
-import LiquidGlass from 'liquid-glass-react';
 import { cn } from '@/lib/utils';
 
 /**
- * Strictly flat frosted glass surface built on liquid-glass-react.
- * Restricted exclusively to the floating download pill and context menus.
- * Enforces flat solid Charcoal tint (#1E2229/90) and 1px #2A2F3A border with ZERO gradients.
+ * Flat Glassmorphism surface for the 3-dot overflow menu and floating download pill.
+ * Uses GPU-accelerated CSS backdrop-filter with WebKit prefix for smooth Android WebView
+ * rendering, strictly flat semi-transparent Charcoal tint, subtle glass border, soft shadow,
+ * fit-content sizing, and ZERO gradients or off-screen transforms.
  */
 interface FlatFrostedGlassProps {
   children: React.ReactNode;
   className?: string;
   cornerRadius?: number;
-  padding?: string;
+  style?: React.CSSProperties;
   onClick?: () => void;
 }
 
@@ -19,36 +19,28 @@ export const FlatFrostedGlass: React.FC<FlatFrostedGlassProps> = ({
   children,
   className,
   cornerRadius = 16,
-  padding = '0px',
+  style,
   onClick,
 }) => {
   return (
     <div
       className={cn(
-        'super-flat-glass relative overflow-hidden bg-[#1E2229]/90 backdrop-blur-md border border-[#2A2F3A]',
+        'super-flat-glass relative flex flex-col items-stretch justify-start overflow-hidden',
         className
       )}
-      style={{ borderRadius: `${cornerRadius}px` }}
+      style={{
+        height: 'fit-content',
+        borderRadius: `${cornerRadius}px`,
+        background: 'rgba(30, 34, 41, 0.72)',
+        backdropFilter: 'blur(20px) saturate(140%)',
+        WebkitBackdropFilter: 'blur(20px) saturate(140%)',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
+        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45)',
+        ...style,
+      }}
       onClick={onClick}
     >
-      <LiquidGlass
-        displacementScale={14}
-        blurAmount={0.08}
-        saturation={105}
-        aberrationIntensity={0}
-        elasticity={0}
-        cornerRadius={cornerRadius}
-        padding={padding}
-        style={{
-          position: 'relative',
-          top: 0,
-          left: 0,
-          transform: 'none',
-          width: '100%',
-        }}
-      >
-        <div className="w-full">{children}</div>
-      </LiquidGlass>
+      {children}
     </div>
   );
 };
